@@ -1,0 +1,124 @@
+{
+  "Python function": {
+    "prefix": "py-def",
+    "body": [
+      "def ${1:function_name}(${2}) -> ${3:None}:",
+      "    \"\"\"${4:Describe the function}.\"\"\"",
+      "    $0"
+    ],
+    "description": "Create a documented Python function"
+  },
+  "Python class": {
+    "prefix": "py-class",
+    "body": [
+      "class ${1:ClassName}:",
+      "    \"\"\"${2:Describe the class}.\"\"\"",
+      "",
+      "    def __init__(self, ${3:name}: str) -> None:",
+      "        self.${4:name} = ${3:name}",
+      "        $0"
+    ],
+    "description": "Create a class with an initializer"
+  },
+  "Python dataclass": {
+    "prefix": "py-dataclass",
+    "body": [
+      "from dataclasses import dataclass",
+      "",
+      "",
+      "@dataclass",
+      "class ${1:User}:",
+      "    ${2:name}: str",
+      "    ${3:active}: bool = True"
+    ],
+    "description": "Create a dataclass"
+  },
+  "Python main guard": {
+    "prefix": "py-main",
+    "body": [
+      "def main() -> None:",
+      "    $0",
+      "",
+      "",
+      "if __name__ == \"__main__\":",
+      "    main()"
+    ],
+    "description": "Create a module entry-point guard"
+  },
+  "Python async function": {
+    "prefix": "py-async",
+    "body": [
+      "async def ${1:function_name}(${2}) -> ${3:None}:",
+      "    $0"
+    ],
+    "description": "Create an asynchronous function"
+  },
+  "Python try except": {
+    "prefix": "py-try",
+    "body": [
+      "try:",
+      "    $0",
+      "except ${1:ValueError} as error:",
+      "    raise ${2:RuntimeError}(\"${3:Operation failed}\") from error"
+    ],
+    "description": "Handle an exception and preserve its cause"
+  },
+  "Python pathlib read text": {
+    "prefix": "py-read",
+    "body": [
+      "from pathlib import Path",
+      "",
+      "${1:text} = Path(${2:\"file.txt\"}).read_text(encoding=\"utf-8\")"
+    ],
+    "description": "Read a UTF-8 text file with pathlib"
+  },
+  "Python pathlib write text": {
+    "prefix": "py-write",
+    "body": [
+      "from pathlib import Path",
+      "",
+      "Path(${1:\"file.txt\"}).write_text(${2:text}, encoding=\"utf-8\")"
+    ],
+    "description": "Write a UTF-8 text file with pathlib"
+  },
+  "Python list comprehension": {
+    "prefix": "py-listcomp",
+    "body": [
+      "[${1:expression} for ${2:item} in ${3:items} if ${4:condition}]"
+    ],
+    "description": "Create a filtered list comprehension"
+  },
+  "Python dictionary comprehension": {
+    "prefix": "py-dictcomp",
+    "body": [
+      "{${1:key}: ${2:value} for ${3:key}, ${4:value} in ${5:items}}"
+    ],
+    "description": "Create a dictionary comprehension"
+  },
+  "Python logging": {
+    "prefix": "py-logging",
+    "body": [
+      "import logging",
+      "",
+      "logger = logging.getLogger(__name__)",
+      "logger.${1|debug,info,warning,error,exception|}(\"${2:Message}\")"
+    ],
+    "description": "Create a module logger and a log call"
+  },
+  "Python context manager": {
+    "prefix": "py-with",
+    "body": [
+      "with ${1:open(\"file.txt\", encoding=\"utf-8\")} as ${2:file}:",
+      "    $0"
+    ],
+    "description": "Create a with block"
+  },
+  "Python enumerate loop": {
+    "prefix": "py-enumerate",
+    "body": [
+      "for ${1:index}, ${2:item} in enumerate(${3:items}):",
+      "    $0"
+    ],
+    "description": "Loop with an item index"
+  }
+}

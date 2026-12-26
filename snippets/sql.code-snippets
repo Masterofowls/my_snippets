@@ -1,0 +1,126 @@
+{
+  "SQL select": {
+    "prefix": "sql-select",
+    "body": [
+      "SELECT ${1:*}",
+      "FROM ${2:table_name}",
+      "WHERE ${3:condition}",
+      "ORDER BY ${4:created_at} DESC",
+      "LIMIT ${5:100};"
+    ],
+    "description": "Create a SELECT query with filtering and ordering"
+  },
+  "SQL insert": {
+    "prefix": "sql-insert",
+    "body": [
+      "INSERT INTO ${1:table_name} (${2:column_name})",
+      "VALUES (${3:value});"
+    ],
+    "description": "Create an INSERT statement"
+  },
+  "SQL update": {
+    "prefix": "sql-update",
+    "body": [
+      "UPDATE ${1:table_name}",
+      "SET ${2:column_name} = ${3:value}",
+      "WHERE ${4:id} = ${5:value};"
+    ],
+    "description": "Create an UPDATE statement with a WHERE clause"
+  },
+  "SQL delete": {
+    "prefix": "sql-delete",
+    "body": [
+      "DELETE FROM ${1:table_name}",
+      "WHERE ${2:id} = ${3:value};"
+    ],
+    "description": "Create a DELETE statement with a WHERE clause"
+  },
+  "SQL inner join": {
+    "prefix": "sql-join",
+    "body": [
+      "SELECT ${1:a.*}, ${2:b.*}",
+      "FROM ${3:table_a} AS a",
+      "INNER JOIN ${4:table_b} AS b ON ${5:a.id} = ${6:b.a_id}",
+      "WHERE ${7:condition};"
+    ],
+    "description": "Create an INNER JOIN query"
+  },
+  "SQL left join": {
+    "prefix": "sql-left-join",
+    "body": [
+      "SELECT ${1:a.*}, ${2:b.*}",
+      "FROM ${3:table_a} AS a",
+      "LEFT JOIN ${4:table_b} AS b ON ${5:a.id} = ${6:b.a_id};"
+    ],
+    "description": "Create a LEFT JOIN query"
+  },
+  "SQL group by": {
+    "prefix": "sql-group",
+    "body": [
+      "SELECT ${1:category}, COUNT(*) AS ${2:count}",
+      "FROM ${3:table_name}",
+      "GROUP BY ${1:category}",
+      "ORDER BY ${2:count} DESC;"
+    ],
+    "description": "Aggregate rows with GROUP BY"
+  },
+  "SQL common table expression": {
+    "prefix": "sql-cte",
+    "body": [
+      "WITH ${1:filtered_rows} AS (",
+      "  SELECT ${2:*}",
+      "  FROM ${3:table_name}",
+      "  WHERE ${4:condition}",
+      ")",
+      "SELECT ${5:*}",
+      "FROM ${1:filtered_rows};"
+    ],
+    "description": "Create a common table expression"
+  },
+  "SQL create table": {
+    "prefix": "sql-create-table",
+    "body": [
+      "CREATE TABLE ${1:table_name} (",
+      "  id INTEGER PRIMARY KEY,",
+      "  ${2:name} TEXT NOT NULL,",
+      "  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP",
+      ");"
+    ],
+    "description": "Create a table with a primary key and timestamp"
+  },
+  "SQL case expression": {
+    "prefix": "sql-case",
+    "body": [
+      "CASE",
+      "  WHEN ${1:condition} THEN ${2:result}",
+      "  ELSE ${3:default_result}",
+      "END AS ${4:alias}"
+    ],
+    "description": "Create a CASE expression"
+  },
+  "SQL exists": {
+    "prefix": "sql-exists",
+    "body": [
+      "SELECT ${1:*}",
+      "FROM ${2:table_name} AS t",
+      "WHERE EXISTS (",
+      "  SELECT 1",
+      "  FROM ${3:related_table} AS r",
+      "  WHERE ${4:r.foreign_id = t.id}",
+      ");"
+    ],
+    "description": "Filter rows using EXISTS"
+  },
+  "SQL transaction": {
+    "prefix": "sql-transaction",
+    "body": [
+      "BEGIN;",
+      "",
+      "$0",
+      "",
+      "COMMIT;",
+      "-- Use ROLLBACK instead of COMMIT if the changes should be discarded."
+    ],
+    "description": "Wrap statements in a transaction"
+  }
+}

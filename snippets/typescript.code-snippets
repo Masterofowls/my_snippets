@@ -1,0 +1,118 @@
+{
+  "TypeScript typed function": {
+    "prefix": "ts-function",
+    "body": [
+      "function ${1:functionName}(${2:value}: ${3:string}): ${4:void} {",
+      "  $0",
+      "}"
+    ],
+    "description": "Create a function with typed parameters and return value"
+  },
+  "TypeScript arrow function": {
+    "prefix": "ts-arrow",
+    "body": [
+      "const ${1:functionName} = (${2:value}: ${3:string}): ${4:void} => {",
+      "  $0",
+      "};"
+    ],
+    "description": "Create a typed arrow function"
+  },
+  "TypeScript interface": {
+    "prefix": "ts-interface",
+    "body": [
+      "interface ${1:User} {",
+      "  ${2:id}: ${3:string};",
+      "  ${4:name}: ${5:string};",
+      "}"
+    ],
+    "description": "Create a TypeScript interface"
+  },
+  "TypeScript type alias": {
+    "prefix": "ts-type",
+    "body": [
+      "type ${1:Status} = ${2:\"idle\" | \"loading\" | \"success\" | \"error\"};"
+    ],
+    "description": "Create a TypeScript type alias"
+  },
+  "TypeScript generic function": {
+    "prefix": "ts-generic",
+    "body": [
+      "function ${1:identity}<T>(${2:value}: T): T {",
+      "  return ${2:value};",
+      "}"
+    ],
+    "description": "Create a generic function"
+  },
+  "TypeScript async function": {
+    "prefix": "ts-async",
+    "body": [
+      "async function ${1:loadData}(${2:id}: ${3:string}): Promise<${4:Data}> {",
+      "  $0",
+      "}"
+    ],
+    "description": "Create a typed async function"
+  },
+  "TypeScript typed fetch": {
+    "prefix": "ts-fetch",
+    "body": [
+      "async function ${1:fetchData}<T>(url: string): Promise<T> {",
+      "  const response = await fetch(url);",
+      "  if (!response.ok) {",
+      "    throw new Error(\"Request failed: \" + response.status);",
+      "  }",
+      "  return response.json() as Promise<T>;",
+      "}"
+    ],
+    "description": "Create a generic JSON fetch helper"
+  },
+  "TypeScript type guard": {
+    "prefix": "ts-guard",
+    "body": [
+      "function ${1:isUser}(value: unknown): value is ${2:User} {",
+      "  return typeof value === \"object\" && value !== null && \"${3:id}\" in value;",
+      "}"
+    ],
+    "description": "Create a basic type guard for an object"
+  },
+  "TypeScript record": {
+    "prefix": "ts-record",
+    "body": [
+      "const ${1:labels}: Record<${2:string}, ${3:string}> = {",
+      "  ${4:key}: \"${5:value}\",",
+      "};"
+    ],
+    "description": "Create a typed Record"
+  },
+  "TypeScript satisfies": {
+    "prefix": "ts-satisfies",
+    "body": [
+      "const ${1:config} = {",
+      "  ${2:enabled}: ${3:true},",
+      "} satisfies ${4:Config};"
+    ],
+    "description": "Check an expression against a type without widening it"
+  },
+  "TypeScript discriminated union": {
+    "prefix": "ts-union",
+    "body": [
+      "type ${1:Result}<T> =",
+      "  | { status: \"success\"; data: T }",
+      "  | { status: \"error\"; error: Error }",
+      "  | { status: \"loading\" };"
+    ],
+    "description": "Create a discriminated union for async state"
+  },
+  "TypeScript try catch": {
+    "prefix": "ts-try",
+    "body": [
+      "try {",
+      "  $0",
+      "} catch (error: unknown) {",
+      "  if (error instanceof Error) {",
+      "    console.error(error.message);",
+      "  }",
+      "}"
+    ],
+    "description": "Handle an unknown error safely"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "JavaScript function": {
+    "prefix": "js-function",
+    "body": [
+      "function ${1:functionName}(${2}) {",
+      "  $0",
+      "}"
+    ],
+    "description": "Create a JavaScript function"
+  },
+  "JavaScript arrow function": {
+    "prefix": "js-arrow",
+    "body": [
+      "const ${1:functionName} = (${2}) => {",
+      "  $0",
+      "};"
+    ],
+    "description": "Create an arrow function"
+  },
+  "JavaScript async function": {
+    "prefix": "js-async",
+    "body": [
+      "async function ${1:functionName}(${2}) {",
+      "  try {",
+      "    $0",
+      "  } catch (error) {",
+      "    console.error(\"${3:Operation failed}\", error);",
+      "    throw error;",
+      "  }",
+      "}"
+    ],
+    "description": "Create an async function with explicit error handling"
+  },
+  "JavaScript try catch": {
+    "prefix": "js-try",
+    "body": [
+      "try {",
+      "  $0",
+      "} catch (error) {",
+      "  console.error(\"${1:Operation failed}\", error);",
+      "}"
+    ],
+    "description": "Add a try/catch block"
+  },
+  "JavaScript fetch JSON": {
+    "prefix": "js-fetch",
+    "body": [
+      "const response = await fetch(${1:url});",
+      "if (!response.ok) {",
+      "  throw new Error(\"Request failed: \" + response.status);",
+      "}",
+      "const ${2:data} = await response.json();"
+    ],
+    "description": "Fetch JSON and check the HTTP response"
+  },
+  "JavaScript promise": {
+    "prefix": "js-promise",
+    "body": [
+      "${1:promise}",
+      "  .then((${2:result}) => {",
+      "    $0",
+      "  })",
+      "  .catch((error) => {",
+      "    console.error(\"${3:Operation failed}\", error);",
+      "  });"
+    ],
+    "description": "Handle a promise result and error"
+  },
+  "JavaScript event listener": {
+    "prefix": "js-listener",
+    "body": [
+      "${1:element}.addEventListener(\"${2:click}\", (event) => {",
+      "  $0",
+      "});"
+    ],
+    "description": "Register a DOM event listener"
+  },
+  "JavaScript debounce": {
+    "prefix": "js-debounce",
+    "body": [
+      "function ${1:debounce}(callback, delay = ${2:300}) {",
+      "  let timeoutId;",
+      "  return (...args) => {",
+      "    clearTimeout(timeoutId);",
+      "    timeoutId = setTimeout(() => callback(...args), delay);",
+      "  };",
+      "}"
+    ],
+    "description": "Create a small debounce function"
+  },
+  "JavaScript array reduce": {
+    "prefix": "js-reduce",
+    "body": [
+      "const ${1:result} = ${2:items}.reduce((${3:accumulator}, ${4:item}) => {",
+      "  $0",
+      "  return ${3:accumulator};",
+      "}, ${5:initialValue});"
+    ],
+    "description": "Create an array reduce operation"
+  },
+  "JavaScript local storage JSON": {
+    "prefix": "js-storage",
+    "body": [
+      "localStorage.setItem(\"${1:key}\", JSON.stringify(${2:value}));",
+      "const ${3:storedValue} = localStorage.getItem(\"${1:key}\");",
+      "const ${4:value} = ${3:storedValue} === null ? ${5:null} : JSON.parse(${3:storedValue});"
+    ],
+    "description": "Save and read a JSON value in browser localStorage"
+  }
+}

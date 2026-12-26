@@ -1,0 +1,107 @@
+{
+  "pytest test": {
+    "prefix": "test-function",
+    "body": [
+      "def test_${1:behavior}():",
+      "    ${2:result} = ${3:call_function}(${4})",
+      "    assert ${2:result} == ${5:expected}"
+    ],
+    "description": "Create a basic pytest test"
+  },
+  "pytest parametrized test": {
+    "prefix": "test-parametrize",
+    "body": [
+      "@pytest.mark.parametrize(",
+      "    \"${1:value}, ${2:expected}\",",
+      "    [",
+      "        (${3:input_value}, ${4:expected_value}),",
+      "    ],",
+      ")",
+      "def test_${5:behavior}(${1:value}, ${2:expected}):",
+      "    assert ${6:function_name}(${1:value}) == ${2:expected}"
+    ],
+    "description": "Create a parametrized pytest test"
+  },
+  "pytest fixture": {
+    "prefix": "test-fixture",
+    "body": [
+      "@pytest.fixture",
+      "def ${1:resource}():",
+      "    ${2:value} = ${3:create_resource}()",
+      "    yield ${2:value}",
+      "    ${4:cleanup_resource}(${2:value})"
+    ],
+    "description": "Create a pytest fixture with cleanup"
+  },
+  "pytest raises": {
+    "prefix": "test-raises",
+    "body": [
+      "with pytest.raises(${1:ValueError}, match=\"${2:error message}\"):",
+      "    ${3:call_function}(${4})"
+    ],
+    "description": "Assert that code raises an exception"
+  },
+  "pytest tmp_path": {
+    "prefix": "test-tmp-path",
+    "body": [
+      "def test_${1:file_behavior}(tmp_path):",
+      "    path = tmp_path / \"${2:file.txt}\"",
+      "    path.write_text(\"${3:content}\", encoding=\"utf-8\")",
+      "    $0",
+      "    assert path.exists()"
+    ],
+    "description": "Test file operations with pytest's temporary directory"
+  },
+  "pytest monkeypatch": {
+    "prefix": "test-monkeypatch",
+    "body": [
+      "def test_${1:behavior}(monkeypatch):",
+      "    monkeypatch.setattr(${2:module}, \"${3:attribute}\", ${4:replacement})",
+      "    ${5:result} = ${6:call_function}()",
+      "    assert ${5:result} == ${7:expected}"
+    ],
+    "description": "Replace a dependency with monkeypatch"
+  },
+  "pytest caplog": {
+    "prefix": "test-caplog",
+    "body": [
+      "def test_${1:logs_message}(caplog):",
+      "    ${2:call_function}()",
+      "    assert \"${3:expected message}\" in caplog.text"
+    ],
+    "description": "Assert on captured log output"
+  },
+  "pytest mock": {
+    "prefix": "test-mock",
+    "body": [
+      "from unittest.mock import Mock",
+      "",
+      "${1:dependency} = Mock(return_value=${2:value})",
+      "${3:result} = ${4:call_function}(${1:dependency})",
+      "",
+      "${1:dependency}.assert_called_once()",
+      "assert ${3:result} == ${5:expected}"
+    ],
+    "description": "Use unittest.mock to replace a dependency"
+  },
+  "pytest async test": {
+    "prefix": "test-async",
+    "body": [
+      "@pytest.mark.asyncio",
+      "async def test_${1:behavior}():",
+      "    ${2:result} = await ${3:async_function}(${4})",
+      "    assert ${2:result} == ${5:expected}"
+    ],
+    "description": "Create an async pytest test (requires pytest-asyncio)"
+  },
+  "pytest class": {
+    "prefix": "test-class",
+    "body": [
+      "class Test${1:Feature}:",
+      "    def test_${2:behavior}(self):",
+      "        ${3:result} = ${4:call_function}(${5})",
+      "        assert ${3:result} == ${6:expected}"
+    ],
+    "description": "Group related pytest tests in a class"
+  }
+}

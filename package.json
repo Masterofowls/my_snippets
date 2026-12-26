@@ -1,8 +1,8 @@
 {
   "name": "my-react-snippets",
-  "displayName": "My React Snippets",
-  "description": "Useful React snippets for JavaScript and TypeScript",
-  "version": "0.0.2",
+  "displayName": "Global Snippets",
+  "description": "Useful snippets for React, JavaScript, TypeScript, Python, pytest, and SQL",
+  "version": "0.0.3",
   "publisher": "pp33q7rm2m4n6",
   "icon": "icon.png",
   "license": "MIT",
@@ -11,6 +11,11 @@
     "url": "https://github.com/Masterofowls/my_snippets"
   },
   "keywords": [
+    "javascript",
+    "typescript",
+    "python",
+    "pytest",
+    "sql",
     "react",
     "snippets",
     "redux",
@@ -34,6 +39,26 @@
       {
         "language": "typescriptreact",
         "path": "./snippets/react.code-snippets"
+      },
+      {
+        "language": "javascript",
+        "path": "./snippets/javascript.code-snippets"
+      },
+      {
+        "language": "typescript",
+        "path": "./snippets/typescript.code-snippets"
+      },
+      {
+        "language": "python",
+        "path": "./snippets/python.code-snippets"
+      },
+      {
+        "language": "python",
+        "path": "./snippets/pytest.code-snippets"
+      },
+      {
+        "language": "sql",
+        "path": "./snippets/sql.code-snippets"
       }
     ]
   }
